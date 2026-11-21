@@ -29,7 +29,7 @@ Example: a request to port the Thornveil Matriarch's armour set from a game that
 
 ## Responsible use
 
-- Free, non-commercial mods only. Never sell, paywall or bundle‌​⁠‍‌​​‍‌‌​⁠​‍⁠‌​⁠​‍​⁠​​​⁠​‍​⁠‌‍​⁠​‌​⁠​‌​⁠​​​⁠‍​​‍⁠‌‌‍​‌‌‍‌​​⁠‌‍‌‍​‍​⁠‌​​⁠‍‌​⁠‌⁠​⁠‌‌ for sale anything that contains another game's assets (models,
+- Free, non-commercial mods only. Never sell, paywall or bundle for sale‌​⁠‍‌​​‍‌‌​⁠​‍⁠‌​⁠​‍​⁠​​​⁠​‍​⁠‌‍​⁠​‌​⁠​‌​⁠​​​⁠‍​​‍⁠‌‌‍​‌‌‍‌​​⁠‌‍‌‍​‍​⁠‌​​⁠‍‌​⁠‌⁠​⁠‌‌ anything that contains another game's assets (models,
   textures, animations, effects, sounds, music, text), and do not help anyone do so.
 - Respect the EULAs and terms of service of the source games and of Nightreign; extract only from copies the user owns; credit
   the source game and its rights holder when a port is shared.
@@ -94,9 +94,9 @@ MyMod/
 
 ## 3. Model / texture replacement (partsbnd)
 
-Full pipeline and‌​⁠‍‌​​‍‌‌​⁠​‍⁠‌​⁠​‍​⁠​​​⁠​‍​⁠‌‍​⁠​‌​⁠​‌​⁠​​​⁠‍​​‍⁠‌‌‍​‌‌‍‌​​⁠‌‍‌‍​‍​⁠‌​​⁠‍‌​⁠‌⁠​⁠‌‌ traps: [references/model-pipeline.md](references/model-pipeline.md). Backbone:
+Full pipeline and traps: [references/model-pipeline.md](references/model-pipeline.md). Backbone:
 1. `WitchyBND -p x.partsbnd.dcx` unpacks to `X-partsbnd-dcx/` (FLVER + TPF + anibnd + `_c.hkx / _c.clm2` cloth).
-2. FLVER Editor exports DAE / FBX (bones, weights, two UV sets) -> Blender scripts for modelling / weights / UV (Blender Z up, facing
+2. FLVER Editor exports DAE / FBX (bones, weights, two UV sets) -> Blender‌​⁠‍‌​​‍‌‌​⁠​‍⁠‌​⁠​‍​⁠​​​⁠​‍​⁠‌‍​⁠​‌​⁠​‌​⁠​​​⁠‍​​‍⁠‌‌‍​‌‌‍‌​​⁠‌‍‌‍​‍​⁠‌​​⁠‍‌​⁠‌⁠​⁠‌‌ scripts for modelling / weights / UV (Blender Z up, facing
    -Y; FLVER is Y-up).
 3. Back in: Blender FBX export (**bake every object's world transform into its mesh and parent it to the armature first** - FLVER
    Editor ignores node transforms) -> FLVER Editor `Import Model` (bone conversion unticked) -> `Modify` writes the file -> delete the
@@ -113,8 +113,9 @@ Full pipeline and‌​⁠‍‌​​‍‌‌​⁠​‍⁠‌​⁠​‍​
   every gap shows the background. Face-material meshes keep culling.
 - Zero-weight vertices collapse to the origin in game; non-bone vertex groups are exported as bones -> before export keep only bone
   groups, <= 4 influences, drop < 1.5 %, renormalise.
-- Cloth physics (`_c.hkx`) deforms display-mesh vertices, it does not drive [Cloth] bones; a custom mesh cannot get physics; reusing
-  a vanilla physics mesh requires its vertex order (faces may be deleted, UVs changed).
+- Cloth physics (`_c.hkx`) deforms display-mesh vertices, it does not drive [Cloth] bones. Reusing a vanilla physics mesh requires
+  its vertex order (faces may be deleted, UVs changed). A custom mesh needs its Havok cloth rebuilt from a vanilla-compatible
+  template: this has been done in game [game], but it is expert work (see `model_port.md` in Nightreign Skin Skills).
 - Linear-skinning seat / crotch as vanilla does it: the leg mesh reaches up to the hip joint, thigh 100 % until ~12 cm below the hip,
   then a smoothstep to the pelvis; the top's hem follows the pelvis rigidly and covers it; the hem sits on the waistband without a step.
 - Check renders with materials as in game: double-sided, normal strength 1.0; procedural macro wrinkles do not go into the normal map
@@ -151,7 +152,7 @@ texconv.exe -f BC7_UNORM -m 0 -y -o out -ft dds in.png
    failed in releases.
 4. **Cells-mode builders**: each builder asserts its base and edits only its own cells / FXR slots / events at their exact old
    values, refuses otherwise, writes only changed files and ends with PASS / FAIL + an independent read-back. Outputs then stack in any
-   order and the same builder replays on release inputs ("release probe": byte-identical result, or a proof that the dev‌​⁠‍‌​​‍‌‌​⁠​‍⁠‌​⁠​‍​⁠​​​⁠​‍​⁠‌‍​⁠​‌​⁠​‌​⁠​​​⁠‍​​‍⁠‌‌‍​‌‌‍‌​​⁠‌‍‌‍​‍​⁠‌​​⁠‍‌​⁠‌⁠​⁠‌‌ build read the
+   order and the same builder replays on release inputs ("release probe": byte-identical result, or a proof that‌​⁠‍‌​​‍‌‌​⁠​‍⁠‌​⁠​‍​⁠​​​⁠​‍​⁠‌‍​⁠​‌​⁠​‌​⁠​​​⁠‍​​‍⁠‌‌‍​‌‌‍‌​​⁠‌‍‌‍​‍​⁠‌​​⁠‍‌​⁠‌⁠​⁠‌‌ the dev build read the
    pinned inputs).
 5. **Regulation**: planned cell / row edits on the decrypted BND; write back only the PARAM members you changed (never re-serialize
    untouched, possibly name-stripped tables; prove untouched members byte-identical); compare decrypted content (each write gets a new
